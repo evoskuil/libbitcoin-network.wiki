@@ -20,8 +20,8 @@ of transactions to a peer for aggregate consideration.
 
 Unconfirmed transactions are currently relayed individually. The related denial
 of service protection offered by the protocol is based on the fee rate expressed
-by the transaction. Every node may set its own fee rate, and may not relay
-a transaction with a fee rate below this level. Siilarly, an economically-rational
+by the transaction. Every node may set its own fee rate, and will not receive/relay
+any transaction with a fee rate below this level. Similarly, an economically-rational
 miner will attempt to maximize the fee rate of a candidate block, excluding lower
 fee transactions.
 
