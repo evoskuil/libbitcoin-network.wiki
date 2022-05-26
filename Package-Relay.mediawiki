@@ -86,6 +86,14 @@ full package. A package with all sufficiently high fee transactions will cause
 itself to be trimmed into individual transaction announcements. A zero fee node
 for example will only receive individual annoucements.
 
+While trimming is optimal between two peers, it can lead to a dead end route
+for the package. This is by design, as it is desirable for high fee transactions
+or subgraphs to be packaged individually, and low fee subgraphs to propagate
+intact. The only rational measure of relative fee level is what nodes accept.
+Trimming allows the sender to be unaware of these levels and allows the network
+to optimize the package accordingly. This is achieved while also preserving node
+denial of service protection.
+
 ==Specification==
 
 TODO
