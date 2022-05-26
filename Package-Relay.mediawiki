@@ -92,7 +92,9 @@ or subgraphs to be packaged individually, and low fee subgraphs to propagate
 intact. The only rational measure of relative fee level is what nodes accept.
 Trimming allows the sender to be unaware of these levels and allows the network
 to optimize the package accordingly. This is achieved while also preserving node
-denial of service protection.
+denial of service protection. It is also worth considering that individual
+transactions encounter dead end routes given insufficient fees, despite the
+possibilty of lower fee rate nodes further down the same route.
 
 ==Specification==
 
