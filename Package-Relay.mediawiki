@@ -1,0 +1,107 @@
+<pre>
+  BIP: TBD
+  Layer: Peer Services
+  Title: Package relay
+  Author: Eric Voskuil <eric@voskuil.org>
+  Comments-Summary: No comments yet.
+  Comments-URI: https://github.com/bitcoin/bips/wiki/Comments:BIP-TBD
+  Status: Draft
+  Type: Standards Track
+  Created: 2020-05-25
+  License: PD
+</pre>
+
+==Abstract==
+
+This BIP describes a change to the p2p protocol to allow a node to pass a set
+of transactions to a peer for aggregate consideration.
+
+==Motivation==
+
+Unconfirmed transactions are currently relayed individually. The related denial
+of service protection offered by the protocol is based on the fee rate expressed
+by the transaction. Every node may set its own fee rate, and may not relay
+a transaction with a fee rate below this level. Siilarly, an economically-rational
+miner will attempt to maximize the fee rate of a candidate block, excluding lower
+fee transactions.
+
+However, the fee on one transaction may be effectively raised by another
+transaction which spends at least one of its outputs. While the "parent"
+transaction may have an insufficient fee rate, the "child" (or other "descendant")
+transaction may provide a fee sufficient to raise the fee rate of the "family"
+of transactions.
+
+A node currently has no means to determine whether a sufficient descendant may
+arrive. Holding onto a transaction with insufficient fee exposes the node to
+denial of service, while discarding the transaction may result in lost opportunity.
+A protocol to allow grouping of transactions allows them to be considered in the
+aggregate, resolving this limitation.
+
+The "feefilter" (BIP-133) message notifies a node of the minimum fee rate of
+each peer. A package that does not represent an aggregate fee rate above this
+level must not be announced to the peer.
+
+A node cannot be expected to store any transaction that it cannot validate, such as
+a descendant with missing ancestors (an "orphan" from the perspective of the node).
+Accordingly a node cannot be expected to wait an arbitary amount of time for a peer
+that has announced a family of transactions ("package") to provide the subset of
+transactions required to populate the package. This is unlike a compact block
+annoucement in that the block header includes a proof of work as denial of service
+protection, while an incomplete package incurs no material cost of originiation.
+
+A series of unfilled package announcements represents a denial of service vector.
+Sequencing announcements to resolve this would create a potential relay backlog
+on the sender, and overlapping announcement creates a potential backlog on the
+receiver. As such compact block style negotiation to fill missing transactions
+is insufficient. Instead an approach similar to unconfirmed transaction relay is
+required.
+
+The package is a complete set of serialized transactions. The size of the package
+is effectively limited by the ability to include the set within a single block,
+under the assumption that an economically-rational miner cannot expect to mine
+multiple blocks in sequence. The package is identified by the hash of the
+transaction required to achieve the highest fee rate in the package (the
+"supporting" transaction). The package is announced similarly to a single
+transaction.
+
+A validating peer that has the supporting transaction already has all of its
+supported ancestors. A peer that does not may request the announced package.
+This may result in the recipient receiving transactions which it has already
+obtained. This potential redundancy would be a tradeoff for denial of service
+protection.
+
+In order to mitigate this inefficiency, a node "trims" the package for each
+peer by announcing the supporting transaction of the smallest rooted subgraph
+of the package that satisfies the peer's fee rate. If this is a single
+transaction, a transaction annoucement is made to the peer. Otherwise a
+package announcement is made. The announced transactions are removed from the
+package and the process continues until the package has been fully announced.
+In this manner all annoucements are as small as possible while remaining above
+the peer's fee rate. It can therefore be assumed that the peer does not have
+any ancestor transactions from any announced package.
+
+Trimming will cause the package to "shrink" as it reaches lower fee rate nodes.
+It will remain intact as it passes through nodes with a fee rate requiring the
+full package. A package with all sufficiently high fee transactions will cause
+itself to be trimmed into individual transaction announcements. A zero fee node
+for example will only receive individual annoucements.
+
+==Specification==
+
+TODO
+
+==Compatibility==
+
+Older clients remain fully compatible and interoperable after this change.
+
+==Implementation==
+
+None
+
+==References==
+
+https://github.com/bitcoin/bips/blob/master/bip-0152.mediawiki
+
+==Copyright==
+
+This work is placed in the public domain.
