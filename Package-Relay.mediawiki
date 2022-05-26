@@ -43,11 +43,11 @@ level must not be announced to the peer.
 
 A node cannot be expected to store any transaction that it cannot validate, such as
 a descendant with missing ancestors (an "orphan" from the perspective of the node).
-Accordingly a node cannot be expected to wait an arbitary amount of time for a peer
+Accordingly a node cannot be expected to wait an arbitrary amount of time for a peer
 that has announced a family of transactions ("package") to provide the subset of
 transactions required to populate the package. This is unlike a compact block
-annoucement in that the block header includes a proof of work as denial of service
-protection, while an incomplete package incurs no material cost of originiation.
+announcement in that the block header includes a proof of work as denial of service
+protection, while an incomplete package incurs no material cost of origination.
 
 A series of unfilled package announcements represents a denial of service vector.
 Sequencing announcements to resolve this would create a potential relay backlog
@@ -73,19 +73,19 @@ protection.
 In order to mitigate this inefficiency, a node "trims" the package for each
 peer by announcing the supporting transaction of the smallest rooted subgraph
 of the package that satisfies the peer's fee rate. If this is a single
-transaction, a transaction annoucement is made to the peer. Otherwise a
+transaction, a transaction announcement is made to the peer. Otherwise a
 package announcement is made. The announced transactions are removed from the
 package and the process continues until the package has been fully announced.
-In this manner all annoucements are as small as possible while remaining above
+In this manner all announcements are as small as possible while remaining above
 the peer's fee rate. It can therefore be assumed that the peer does not have
 any ancestor transactions from any announced package, unless it has the full
 package.
 
 Trimming will cause the package to "shrink" as it reaches lower fee rate nodes.
-It will remain intact as it passes through nodes with a fee rate requiring the
-full package. A package with all sufficiently high fee transactions will cause
+It will remain intact only as it passes through nodes with a fee rate requiring
+the full package. A package with all sufficiently high fee transactions will cause
 itself to be trimmed into individual transaction announcements. A zero fee node
-for example will only receive individual annoucements.
+for example will only receive individual announcements.
 
 While trimming is optimal between two peers, it can lead to a dead end route
 for the package. This is by design, as it is desirable for high fee transactions
@@ -95,7 +95,7 @@ Trimming allows the sender to be unaware of these levels and allows the network
 to optimize the package accordingly. This is achieved while also preserving node
 denial of service protection. It is also worth considering that individual
 transactions encounter dead end routes given insufficient fees, despite the
-possibilty of lower fee rate nodes further down the same route.
+possibility of lower fee rate nodes further down the same route.
 
 ==Specification==
 
