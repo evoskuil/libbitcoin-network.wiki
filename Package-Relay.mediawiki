@@ -25,7 +25,7 @@ any transaction with a fee rate below this level. Similarly, an economically-rat
 miner will attempt to maximize the fee rate of a candidate block, excluding lower
 fee transactions.
 
-However, the fee on one transaction may be effectively raised by another
+However, the fee of one transaction may be effectively raised by another
 transaction which spends at least one of its outputs. While the "parent"
 transaction may have an insufficient fee rate, the "child" (or other "descendant")
 transaction may provide a fee sufficient to raise the fee rate of the "family"
