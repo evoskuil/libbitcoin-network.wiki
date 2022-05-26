@@ -78,7 +78,8 @@ package announcement is made. The announced transactions are removed from the
 package and the process continues until the package has been fully announced.
 In this manner all annoucements are as small as possible while remaining above
 the peer's fee rate. It can therefore be assumed that the peer does not have
-any ancestor transactions from any announced package.
+any ancestor transactions from any announced package, unless it has the full
+package.
 
 Trimming will cause the package to "shrink" as it reaches lower fee rate nodes.
 It will remain intact as it passes through nodes with a fee rate requiring the
