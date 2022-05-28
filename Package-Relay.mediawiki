@@ -8,7 +8,7 @@
   Status: Draft
   Type: Standards Track
   Created: 2020-05-25
-  License: PD
+  License: AGPL-3.0+
 </pre>
 
 ==Abstract==
@@ -36,6 +36,8 @@ arrive. Holding onto a transaction with insufficient fee exposes the node to
 denial of service, while discarding the transaction may result in lost opportunity.
 A protocol to allow grouping of transactions allows them to be considered in the
 aggregate, resolving this limitation.
+
+==Rationale==
 
 The "feefilter" (BIP-133) message notifies a node of the minimum fee rate of
 each peer. A package that does not represent an aggregate fee rate above this
